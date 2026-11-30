@@ -342,7 +342,7 @@ window.SITE = {
         link: "https://daibieunhandan.vn/tp-ho-chi-minh-chu-dong-chong-ngap-do-mua-lon-trieu-cuong-10422010.html"
       },
       { title: "Luật Trật tự, an toàn giao thông đường bộ, Luật số 36/2024/QH15", source: "Quốc hội (2024)", link: "" },
-      { title: "ESP32-C3 Series Datasheet", source: "Espressif Systems", link: "https://www.espressif.com/documentation/esp32-c3_datasheet_en.pdf" },
+      { title: "ESP32-C3 Series Datasheet", source: "Espressif Systems", link: "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf" },
       { title: "Arduino-ESP32 Documentation", source: "Espressif Systems", link: "https://docs.espressif.com/projects/arduino-esp32/en/latest/" },
       { title: "Web Speech API", source: "MDN Web Docs", link: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" },
       { title: "Tinkercad", source: "Autodesk", link: "https://www.tinkercad.com" }
