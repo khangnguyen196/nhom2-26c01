@@ -50,8 +50,9 @@
   }
   function emptyBox(msg) { return '<div class="embed-empty">' + esc(msg) + "</div>"; }
   // Bảng dữ liệu: headers là chữ cố định; cells(row) trả về mảng ô ĐÃ bọc esc()/text().
-  function dataTable(headers, rows, cells) {
-    return '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+  // extraClass (tùy chọn, chữ cố định trong code): lớp phụ, VD "compact" cho bảng ít cột không cần kéo ngang.
+  function dataTable(headers, rows, cells, extraClass) {
+    return '<div class="table-wrap"><table class="data-table' + (extraClass ? " " + extraClass : "") + '"><thead><tr>' +
       headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) { return "<tr><td>" + cells(r).join("</td><td>") + "</td></tr>"; }).join("") +
       "</tbody></table></div>";
@@ -105,9 +106,11 @@
       "<tr><th>Đơn vị</th><td>" + esc(G.faculty) + "<br>" + esc(G.school) + "</td></tr>" +
       "</tbody></table></div>" +
       '<div class="card"><h2>Giới thiệu nhóm</h2><p>' + text(G.intro) + "</p>" +
-      "<h3>Đề tài của nhóm</h3><p>" +
-      (S.project.title ? "<strong>" + esc(S.project.title) + "</strong>" + (intro ? " – " + esc(intro) : "") : PENDING) +
-      '</p><a class="btn btn-outline" href="de-an.html">Xem trang Đề án →</a></div>' +
+      "<h3>Đề tài của nhóm</h3>" +
+      (S.project.title
+        ? "<p><strong>" + esc(S.project.title) + "</strong></p>" + (intro ? "<p>" + esc(intro) + "</p>" : "")
+        : "<p>" + PENDING + "</p>") +
+      '<a class="btn btn-outline" href="de-an.html">Xem trang Đề án →</a></div>' +
       "</section>";
 
     var members = '<section><h2>Thành viên</h2>' + memberGrid() + "</section>";
@@ -273,7 +276,7 @@
       "<h3>Thông điệp của nhóm</h3><p>" + text(P.message) + "</p></div></section>";
     var rulesTable = P.rulesTable && P.rulesTable.length
       ? "<section><h2>Bảng quy tắc chọn cách đi</h2>" +
-        dataTable(["Tình huống", "Gợi ý"], P.rulesTable, function (r) { return [esc(r.situation), esc(r.advice)]; }) +
+        dataTable(["Tình huống", "Gợi ý"], P.rulesTable, function (r) { return [esc(r.situation), esc(r.advice)]; }, "compact") +
         "</section>" : "";
     var comparison = P.comparison && P.comparison.length
       ? "<section><h2>So sánh với các ứng dụng hiện có</h2>" +

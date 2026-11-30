@@ -119,6 +119,7 @@ section + section { margin-top: 40px; }
 .info-table th { width: 38%; color: var(--muted); font-weight: 500; }
 .table-wrap { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; min-width: 520px; background: var(--card); }
+.data-table.compact { min-width: 0; }
 .data-table th, .data-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .data-table th { background: var(--blue); color: #fff; font-weight: 600; }
 
@@ -170,7 +171,7 @@ section + section { margin-top: 40px; }
 .timeline { display: grid; gap: 24px; }
 .post .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: .9rem; color: var(--muted); }
 .post-photos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 16px; }
-.post-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.post-photos img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .filters button {
   font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; cursor: pointer;
