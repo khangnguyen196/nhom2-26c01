@@ -56,7 +56,7 @@ window.SITE = {
       name: "Trương Chí Thành",
       mssv: "26127428",
       role: "Kịch bản, quay và dựng video",
-      tasks: ["Chốt kịch bản video (09/11–12/11)", "Quay và dựng video (13/11–24/11)", "Đóng vai Minh, thuyết minh"],
+      tasks: ["Chốt kịch bản video (09/11–12/11)", "Quay và dựng video (13/11–24/11)", "Thuyết minh video"],
       photo: "assets/img/members/thanh.svg",
       bio: "",
       contributions: ["Video giới thiệu dài 4 phút 43 giây"],
@@ -85,7 +85,7 @@ window.SITE = {
       name: "Nguyễn Lê Duy An",
       mssv: "26127005",
       role: "Poster, cuốn báo cáo",
-      tasks: ["Poster (18/11–24/11)", "Cuốn báo cáo cuối kỳ cùng Khang (25/11–30/11)", "Đóng vai Lan"],
+      tasks: ["Poster (18/11–24/11)", "Cuốn báo cáo cuối kỳ cùng Khang (25/11–30/11)"],
       photo: "assets/img/members/an.svg",
       bio: "",
       contributions: [],
@@ -117,7 +117,7 @@ window.SITE = {
       week: "",
       type: "Họp nhóm",
       title: "Lập nhóm, chọn nhóm trưởng và thư ký",
-      summary: "Nhóm thành lập với 5 thành viên, ký hợp đồng nhóm.",
+      summary: "Nhóm thành lập với 5 thành viên, ký hợp đồng nhóm ngày 17/10/2026 tại TP. Hồ Chí Minh.",
       results: ["Nhóm trưởng: Nguyễn Đoàn Ngọc Khang", "Thư ký: Nguyễn Phạm Hoài Niệm"],
       photos: []
     },
@@ -147,6 +147,15 @@ window.SITE = {
       summary: "Quay tại trường, cổng trường và trạm xe buýt từ 13/11 đến 24/11; video dài 4 phút 43 giây kể một buổi chiều mưa của hai sinh viên; không quay cảnh nào khi đang chạy xe.",
       results: [],
       photos: ["assets/img/de-an/video-anh-chup.jpg"]
+    },
+    {
+      date: "2026-11-30",
+      week: "",
+      type: "Họp nhóm",
+      title: "Họp nhóm 30/11: duyệt sản phẩm, tập dượt thuyết trình",
+      summary: "19h30–21h00 qua Google Meet.",
+      results: ["Đánh giá các việc đã giao ngày 12/11", "Duyệt lần cuối các sản phẩm", "Tập dượt thuyết trình", "Chốt việc trước hạn nộp 03/12"],
+      photos: []
     }
     // Khối mẫu: chép (bỏ dấu //), đặt dấu phẩy sau bài trước rồi sửa nội dung.
     // week: để "" nếu không ghi số tuần (website chỉ hiện loại + ngày).
@@ -246,7 +255,8 @@ window.SITE = {
       "DryRoute giúp người đi xe máy ở TP.HCM biết trước đoạn ngập trên lộ trình quen và chọn cách đi hợp lý nhất: " +
       "giữ đường quen, đi đường tránh, chờ, đổi giờ, gửi xe ở ga đi metro hoặc đi xe buýt.",
     message: "Không ai ngăn được cơn mưa. Đi trước cơn mưa một bước.", // Thông điệp của nhóm
-    mindmap: "",  // Ảnh sơ đồ tư duy, ví dụ "assets/img/so-do-tu-duy.png"
+    mindmap: "assets/img/de-an/so-do-tu-duy.jpg", // Ảnh sơ đồ tư duy, ví dụ "assets/img/de-an/so-do-tu-duy.jpg"
+    mindmapCaption: "Sơ đồ tư duy ý tưởng và kế hoạch DryRoute (nhóm vẽ tay)", // Chú thích dưới ảnh, cũng dùng làm chữ thay thế (alt)
     // Bảng quy tắc chọn cách đi
     rulesTable: [
       { situation: "Đường quen không ngập", advice: "Giữ đường quen" },
@@ -289,7 +299,7 @@ window.SITE = {
       { week: "1", task: "Chọn công cụ, dựng khung 7 trang, Trang chủ, Nội quy nhóm, gắn logo", owner: "Khang; An gửi logo", status: "Đã xong khung; chờ logo thật" },
       { week: "1–2", task: "Thu thập ảnh và giới thiệu của từng người, làm trang Thành viên", owner: "Khang; mọi thành viên gửi tư liệu", status: "Đã dựng trang; chờ ảnh và giới thiệu" },
       { week: "3", task: "Đăng nội dung trang Đề án sau khi chốt ý tưởng và kế hoạch", owner: "Khang", status: "Đã đăng nội dung Đề án" },
-      { week: "Hằng tuần", task: "Đăng bài Hoạt động sau mỗi buổi họp, cập nhật trang Tài liệu", owner: "Khang; Băng gửi ảnh và tóm tắt tiến độ", status: "Đã đăng 4 bài Hoạt động" },
+      { week: "Hằng tuần", task: "Đăng bài Hoạt động sau mỗi buổi họp, cập nhật trang Tài liệu", owner: "Khang; Băng gửi ảnh và tóm tắt tiến độ", status: "Đã đăng 5 bài Hoạt động" },
       { week: "8", task: "Đăng video, poster, slide lên trang Sản phẩm; kiểm tra toàn bộ website", owner: "Khang; Thành gửi link video, An gửi poster, Niệm gửi slide", status: "Đã đăng prototype và hình thiết bị; chờ video, poster, slide" }
     ]
   },
@@ -329,10 +339,15 @@ window.SITE = {
   /* ---------- Tài liệu ---------- */
   documents: {
     drive: "https://drive.google.com/drive/folders/0AMOdE5EKOTqFUk9PVA", // Link thư mục Google Drive chung (đã chia sẻ quyền xem)
+    // Mô tả thư mục Drive, hiện dưới nút mở thư mục (để "" thì hiện câu mặc định)
+    driveNote:
+      "Thư mục chung 'Nhóm 2' chia sẻ cho giảng viên, gồm: Biên bản họp nhóm (mở cho bất kỳ ai có đường liên kết), " +
+      "Sản phẩm đồ án, DryRoute – Tài liệu tham khảo.pdf, Nhóm 2_phân công.xlsx (bảng phân công và biểu đồ Gantt theo dõi tiến độ).",
     minutes: [
       // Mẫu: { date: "2026-10-16", title: "Biên bản họp tuần 1", link: "https://drive.google.com/..." }
-      { date: "2026-10-30", title: "Biên bản họp nhóm ngày 30/10/2026", link: "https://drive.google.com/drive/folders/0AMOdE5EKOTqFUk9PVA" },
-      { date: "2026-11-12", title: "Biên bản họp nhóm ngày 12/11/2026 (buổi họp 09/11)", link: "https://drive.google.com/drive/folders/0AMOdE5EKOTqFUk9PVA" }
+      { date: "2026-10-30", title: "Biên bản họp nhóm ngày 30/10/2026", link: "https://drive.google.com/drive/folders/1QQNaW_fevPJcRB331vYBfo9amcgWa4SF" },
+      { date: "2026-11-12", title: "Biên bản họp nhóm ngày 12/11/2026 (buổi họp 09/11)", link: "https://drive.google.com/drive/folders/1QQNaW_fevPJcRB331vYBfo9amcgWa4SF" },
+      { date: "2026-11-30", title: "Biên bản họp nhóm ngày 30/11/2026", link: "https://drive.google.com/drive/folders/1QQNaW_fevPJcRB331vYBfo9amcgWa4SF" }
     ],
     references: [
       // Mẫu: { title: "Tên tài liệu", source: "Tác giả / Nhà xuất bản / Website", link: "https://..." }
