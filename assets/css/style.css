@@ -188,6 +188,12 @@ section + section { margin-top: 40px; }
 }
 .poster img { width: 100%; border-radius: var(--radius); }
 
+/* ===== Thư viện hình (Sản phẩm) – ảnh giữ đúng tỉ lệ, không cắt ===== */
+.gallery { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); align-items: start; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+.gallery figcaption { margin-top: 8px; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+
 /* ===== Nội quy ===== */
 .rules { counter-reset: rule; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .rules li { counter-increment: rule; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 16px 64px; position: relative; }

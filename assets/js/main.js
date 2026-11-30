@@ -49,6 +49,13 @@
     return url;
   }
   function emptyBox(msg) { return '<div class="embed-empty">' + esc(msg) + "</div>"; }
+  // Bảng dữ liệu: headers là chữ cố định; cells(row) trả về mảng ô ĐÃ bọc esc()/text().
+  function dataTable(headers, rows, cells) {
+    return '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+      headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr><td>" + cells(r).join("</td><td>") + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+  }
 
   /* ---------- Khung chung ---------- */
   function renderHeader(active) {
@@ -87,6 +94,7 @@
       '<img class="group-photo" src="' + esc(G.groupPhoto) + '" alt="Ảnh tập thể ' + esc(G.name) + '">' +
       "</div></section>";
 
+    var intro = S.project.short || S.project.idea; // câu giới thiệu ngắn, không có thì dùng cả ý tưởng
     var info = '<section class="grid grid-2">' +
       '<div class="card"><h2>Thông tin chung</h2><table class="info-table"><tbody>' +
       "<tr><th>Tên nhóm</th><td>" + esc(G.name) + "</td></tr>" +
@@ -98,7 +106,7 @@
       "</tbody></table></div>" +
       '<div class="card"><h2>Giới thiệu nhóm</h2><p>' + text(G.intro) + "</p>" +
       "<h3>Đề tài của nhóm</h3><p>" +
-      (S.project.title ? "<strong>" + esc(S.project.title) + "</strong>" + (S.project.idea ? " – " + esc(S.project.idea) : "") : PENDING) +
+      (S.project.title ? "<strong>" + esc(S.project.title) + "</strong>" + (intro ? " – " + esc(intro) : "") : PENDING) +
       '</p><a class="btn btn-outline" href="de-an.html">Xem trang Đề án →</a></div>' +
       "</section>";
 
@@ -177,7 +185,8 @@
           }).join("") + "</div>"
         : '<p class="placeholder">Ảnh minh chứng đang cập nhật.</p>';
       return '<article class="card post" data-type="' + esc(p.type) + '">' +
-        '<div class="meta"><span class="tag tag-blue">Tuần ' + esc(p.week) + '</span><span class="tag">' + esc(p.type) + "</span>" +
+        '<div class="meta">' + (p.week ? '<span class="tag tag-blue">Tuần ' + esc(p.week) + "</span>" : "") +
+        '<span class="tag">' + esc(p.type) + "</span>" +
         "<span>" + formatDate(p.date) + "</span></div>" +
         "<h2>" + esc(p.title) + "</h2><p>" + text(p.summary) + "</p>" +
         (p.results && p.results.length ? "<h3>Kết quả</h3>" + list(p.results) : "") +
@@ -262,23 +271,32 @@
       "<h3>Vấn đề cần giải quyết</h3><p>" + text(P.problem) + "</p></div>" +
       '<div class="card"><h2>Ý tưởng sản phẩm</h2><p>' + text(P.idea) + "</p>" +
       "<h3>Thông điệp của nhóm</h3><p>" + text(P.message) + "</p></div></section>";
+    var rulesTable = P.rulesTable && P.rulesTable.length
+      ? "<section><h2>Bảng quy tắc chọn cách đi</h2>" +
+        dataTable(["Tình huống", "Gợi ý"], P.rulesTable, function (r) { return [esc(r.situation), esc(r.advice)]; }) +
+        "</section>" : "";
+    var comparison = P.comparison && P.comparison.length
+      ? "<section><h2>So sánh với các ứng dụng hiện có</h2>" +
+        dataTable(["Ứng dụng", "Làm được", "Còn thiếu"], P.comparison, function (r) {
+          return ["<strong>" + esc(r.app) + "</strong>", esc(r.can), esc(r.missing)];
+        }) + "</section>" : "";
     var mindmap = "<section><h2>Sơ đồ tư duy</h2>" +
       (P.mindmap ? '<img src="' + esc(P.mindmap) + '" alt="Sơ đồ tư duy đề án" style="border-radius:14px;background:#fff">'
-        : emptyBox("Sơ đồ tư duy sẽ được đăng sau khi nhóm chốt ý tưởng.")) + "</section>";
-    function planTable(rows) {
-      return '<div class="table-wrap"><table class="data-table">' +
-        "<thead><tr><th>Tuần</th><th>Công việc</th><th>Người thực hiện</th><th>Tiến độ</th></tr></thead><tbody>" +
-        rows.map(function (r) {
-          return "<tr><td>" + esc(r.week) + "</td><td>" + esc(r.task) + "</td><td>" + esc(r.owner) + "</td><td>" + text(r.status) + "</td></tr>";
-        }).join("") + "</tbody></table></div>";
+        : emptyBox("Sơ đồ tư duy đang cập nhật.")) + "</section>";
+    function planTable(rows, firstCol) {
+      return dataTable([firstCol, "Công việc", "Người thực hiện", "Tiến độ"], rows, function (r) {
+        return [esc(r.week), esc(r.task), esc(r.owner), text(r.status)];
+      });
     }
     var plan = "<section><h2>Bảng kế hoạch và tiến độ thực hiện đồ án</h2>" +
-      (P.plan && P.plan.length ? planTable(P.plan) : emptyBox("Bảng kế hoạch đồ án sẽ được đăng sau khi nhóm chốt ý tưởng và kế hoạch.")) +
+      (P.plan && P.plan.length
+        ? planTable(P.plan, "Thời gian") + (P.planNote ? '<p class="note">' + esc(P.planNote) + "</p>" : "")
+        : emptyBox("Bảng kế hoạch đồ án sẽ được đăng sau khi nhóm chốt ý tưởng và kế hoạch.")) +
       "</section>";
     var webPlan = P.websitePlan && P.websitePlan.length
-      ? "<section><h2>Kế hoạch xây dựng website</h2>" + planTable(P.websitePlan) + "</section>" : "";
+      ? "<section><h2>Kế hoạch xây dựng website</h2>" + planTable(P.websitePlan, "Tuần") + "</section>" : "";
     return pageHead("Đề án", "Ý tưởng, sơ đồ tư duy, thông điệp và kế hoạch thực hiện đồ án cuối kỳ.") +
-      wrap(overview + mindmap + plan + webPlan);
+      wrap(overview + rulesTable + comparison + mindmap + plan + webPlan);
   }
 
   /* ---------- Sản phẩm ---------- */
@@ -295,8 +313,33 @@
     var slides = "<div><h2>Slide trình bày</h2>" +
       (P.slides ? '<div class="embed"><iframe src="' + esc(slidesEmbed(P.slides)) + '" title="Slide trình bày" allowfullscreen></iframe></div>'
         : emptyBox("Slide sẽ được đăng vào cuối kỳ.")) + "</div>";
-    return pageHead("Sản phẩm", "Video, poster và slide trình bày của nhóm.") +
-      wrap(video + '<section class="grid grid-2">' + poster + slides + "</section>");
+
+    var proto = P.prototype && P.prototype.url
+      ? '<section><h2>Prototype ứng dụng</h2><p><a class="btn" href="' + esc(P.prototype.url) + '" target="_blank" rel="noopener">' +
+        esc(P.prototype.label || P.prototype.url) + "</a></p></section>" : "";
+
+    var pics = (P.gallery || []).filter(function (g) { return g && g.src; });
+    var gallery = pics.length
+      ? '<section><h2>Hình ảnh sản phẩm</h2><div class="gallery">' + pics.map(function (g) {
+          return '<figure><a href="' + esc(g.src) + '" target="_blank" rel="noopener">' +
+            '<img src="' + esc(g.src) + '" alt="' + esc(g.caption) + '" loading="lazy"></a>' +
+            (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+        }).join("") + "</div></section>" : "";
+
+    var devices = P.devices && P.devices.length
+      ? '<section><h2>Thiết bị</h2><div class="grid grid-2">' + P.devices.map(function (d) {
+          return '<div class="card"><h3>' + esc(d.name) + "</h3><p>" + esc(d.desc) + "</p></div>";
+        }).join("") + "</div></section>" : "";
+
+    var cost = P.costTable && P.costTable.length
+      ? "<section><h2>Chi phí thiết bị ước tính</h2>" +
+        dataTable(["Thiết bị", "Prototype của nhóm", "Sản xuất, mỗi cái (1.000 cái)", "Giá bán gợi ý"], P.costTable, function (r) {
+          return ["<strong>" + esc(r.device) + "</strong>", esc(r.prototype), esc(r.production), esc(r.price)];
+        }) +
+        (P.costNote ? '<p class="note">' + esc(P.costNote) + "</p>" : "") + "</section>" : "";
+
+    return pageHead("Sản phẩm", "Prototype ứng dụng, hình thiết bị, video, poster và slide trình bày của nhóm.") +
+      wrap(video + '<section class="grid grid-2">' + poster + slides + "</section>" + proto + gallery + devices + cost);
   }
 
   /* ---------- Tài liệu ---------- */
