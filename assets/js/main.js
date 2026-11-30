@@ -284,7 +284,10 @@
           return ["<strong>" + esc(r.app) + "</strong>", esc(r.can), esc(r.missing)];
         }) + "</section>" : "";
     var mindmap = "<section><h2>Sơ đồ tư duy</h2>" +
-      (P.mindmap ? '<img src="' + esc(P.mindmap) + '" alt="Sơ đồ tư duy đề án" style="border-radius:14px;background:#fff">'
+      (P.mindmap
+        ? '<figure class="mindmap"><a href="' + esc(P.mindmap) + '" target="_blank" rel="noopener" title="Mở ảnh cỡ lớn">' +
+          '<img src="' + esc(P.mindmap) + '" alt="' + esc(P.mindmapCaption || "Sơ đồ tư duy đề án") + '"></a>' +
+          (P.mindmapCaption ? "<figcaption>" + esc(P.mindmapCaption) + "</figcaption>" : "") + "</figure>"
         : emptyBox("Sơ đồ tư duy đang cập nhật.")) + "</section>";
     function planTable(rows, firstCol) {
       return dataTable([firstCol, "Công việc", "Người thực hiện", "Tiến độ"], rows, function (r) {
@@ -350,7 +353,7 @@
     var D = S.documents;
     var drive = '<section class="card"><h2>Thư mục Google Drive chung</h2>' +
       (D.drive ? '<p><a class="btn" href="' + esc(D.drive) + '" target="_blank" rel="noopener">Mở thư mục Drive của nhóm</a></p>'
-          + '<p class="placeholder">Thư mục đã chia sẻ quyền xem cho giảng viên.</p>'
+          + '<p class="placeholder">' + esc(D.driveNote || "Thư mục đã chia sẻ quyền xem cho giảng viên.") + "</p>"
         : "<p>" + PENDING + "</p>") + "</section>";
     var minutes = D.minutes.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var mins = '<section><h2>Biên bản họp nhóm</h2>' +
