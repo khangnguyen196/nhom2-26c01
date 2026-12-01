@@ -88,7 +88,7 @@
   /* ---------- Trang chủ ---------- */
   function pageHome() {
     var hero = '<section class="hero"><div class="container"><div>' +
-      '<img class="hero-logo" src="' + esc(G.logo) + '" alt="Logo ' + esc(G.name) + '">' +
+      '<img class="hero-logo" src="' + esc(G.logoFull || G.logo) + '" alt="Logo ' + esc(G.name) + '">' +
       "<h1>" + esc(G.name) + "</h1>" +
       '<p class="slogan">' + (G.slogan ? esc(G.slogan) : "Câu khẩu hiệu của nhóm – đang cập nhật") + "</p>" +
       '<a class="btn" href="thanh-vien.html">Gặp gỡ thành viên</a></div>' +
@@ -121,7 +121,7 @@
   function memberGrid() {
     return '<div class="member-grid">' + S.members.map(function (m) {
       return '<a class="member-card" href="thanh-vien-chi-tiet.html?id=' + encodeURIComponent(m.id) + '">' +
-        '<img src="' + esc(m.photo) + '" alt="Ảnh chân dung ' + esc(m.name) + '" loading="lazy">' +
+        '<img src="' + esc(m.photo) + '" alt="Ảnh đại diện của ' + esc(m.name) + '" loading="lazy">' +
         '<div class="body"><h3>' + esc(m.name) + '</h3><div class="mssv">MSSV ' + esc(m.mssv) + "</div>" +
         '<div class="role">' + esc(m.role) + "</div></div></a>";
     }).join("") + "</div>";
@@ -151,7 +151,7 @@
       ? '<tr><th>Email</th><td><a href="mailto:' + esc(m.email) + '">' + esc(m.email) + "</a></td></tr>" : "";
 
     var body = '<div class="profile">' +
-      '<img class="portrait" src="' + esc(m.photo) + '" alt="Ảnh chân dung ' + esc(m.name) + '">' +
+      '<img class="portrait" src="' + esc(m.photo) + '" alt="Ảnh đại diện của ' + esc(m.name) + '">' +
       '<div class="grid">' +
       '<div class="card"><table class="info-table"><tbody>' +
       "<tr><th>Họ và tên</th><td><strong>" + esc(m.name) + "</strong></td></tr>" +

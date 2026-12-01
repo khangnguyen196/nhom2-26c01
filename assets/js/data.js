@@ -24,7 +24,8 @@ window.SITE = {
       "Website này giới thiệu nhóm và lưu lại toàn bộ quá trình làm đồ án: từ hợp đồng nhóm, " +
       "các buổi họp, ý tưởng đề án cho đến sản phẩm cuối cùng.",
     groupPhoto: "assets/img/group.svg", // Thay bằng ảnh thật, ví dụ "assets/img/group.jpg"
-    logo: "assets/img/logo.svg"
+    logo: "assets/img/logo-icon.png",
+    logoFull: "assets/img/logo.png" // logo đầy đủ cho Trang chủ
   },
 
   /* ---------- Thành viên ----------
@@ -45,7 +46,7 @@ window.SITE = {
         "Cuốn báo cáo cuối kỳ cùng An (25/11–30/11)",
         "Nộp bài (03/12)"
       ],
-      photo: "assets/img/members/khang.svg",
+      photo: "assets/img/members/khang.jpg",
       bio: "",
       contributions: ["Website nhóm"],
       email: "",
@@ -57,7 +58,7 @@ window.SITE = {
       mssv: "26127428",
       role: "Kịch bản, quay và dựng video",
       tasks: ["Chốt kịch bản video (09/11–12/11)", "Quay và dựng video (13/11–24/11)", "Thuyết minh video"],
-      photo: "assets/img/members/thanh.svg",
+      photo: "assets/img/members/thanh.jpg",
       bio: "",
       contributions: ["Video giới thiệu dài 4 phút 43 giây"],
       email: "",
@@ -74,7 +75,7 @@ window.SITE = {
         "Slide thuyết trình (25/11–29/11)",
         "Tổng hợp tiến độ hằng tuần"
       ],
-      photo: "assets/img/members/niem.svg",
+      photo: "assets/img/members/niem.jpg",
       bio: "",
       contributions: ["Prototype ứng dụng 8 màn hình trên Figma"],
       email: "",
@@ -86,7 +87,7 @@ window.SITE = {
       mssv: "26127005",
       role: "Poster, cuốn báo cáo",
       tasks: ["Poster (18/11–24/11)", "Cuốn báo cáo cuối kỳ cùng Khang (25/11–30/11)"],
-      photo: "assets/img/members/an.svg",
+      photo: "assets/img/members/an.jpg",
       bio: "",
       contributions: [],
       email: "",
@@ -98,7 +99,7 @@ window.SITE = {
       mssv: "26127034",
       role: "Bot AI và dây đeo, báo cáo tiến độ",
       tasks: ["Bot AI ở nhà và dây đeo (09/11–19/11)", "Báo cáo tiến độ hằng tuần (17/10–03/12)", "Quay video"],
-      photo: "assets/img/members/bang.svg",
+      photo: "assets/img/members/bang.jpg",
       bio: "",
       contributions: ["Thiết kế Bot DryRoute Home và vòng đeo DryRoute"],
       email: "",
@@ -296,8 +297,8 @@ window.SITE = {
       "việc trễ quá hai ngày được đưa ra buổi họp gần nhất để chia lại.",
     // Kế hoạch xây dựng website (mục 7 file yêu cầu). Cập nhật cột status khi có thay đổi.
     websitePlan: [
-      { week: "1", task: "Chọn công cụ, dựng khung 7 trang, Trang chủ, Nội quy nhóm, gắn logo", owner: "Khang; An gửi logo", status: "Đã xong khung; chờ logo thật" },
-      { week: "1–2", task: "Thu thập ảnh và giới thiệu của từng người, làm trang Thành viên", owner: "Khang; mọi thành viên gửi tư liệu", status: "Đã dựng trang; chờ ảnh và giới thiệu" },
+      { week: "1", task: "Chọn công cụ, dựng khung 7 trang, Trang chủ, Nội quy nhóm, gắn logo", owner: "Khang; An gửi logo", status: "Đã xong; đã gắn logo DryRoute" },
+      { week: "1–2", task: "Thu thập ảnh và giới thiệu của từng người, làm trang Thành viên", owner: "Khang; mọi thành viên gửi tư liệu", status: "Đã đăng trang và ảnh đại diện; chờ giới thiệu" },
       { week: "3", task: "Đăng nội dung trang Đề án sau khi chốt ý tưởng và kế hoạch", owner: "Khang", status: "Đã đăng nội dung Đề án" },
       { week: "Hằng tuần", task: "Đăng bài Hoạt động sau mỗi buổi họp, cập nhật trang Tài liệu", owner: "Khang; Băng gửi ảnh và tóm tắt tiến độ", status: "Đã đăng 5 bài Hoạt động" },
       { week: "8", task: "Đăng video, poster, slide lên trang Sản phẩm; kiểm tra toàn bộ website", owner: "Khang; Thành gửi link video, An gửi poster, Niệm gửi slide", status: "Đã đăng prototype và hình thiết bị; chờ video, poster, slide" }
