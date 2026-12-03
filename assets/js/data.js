@@ -4,7 +4,7 @@
  *  Mọi nội dung trên website đều lấy từ file này.
  *  Muốn cập nhật nội dung: chỉ cần sửa file này rồi lưu lại.
  *  - Chữ để trong dấu nháy "..."; nhớ giữ dấu phẩy giữa các mục.
- *  - Để trống ("") thì website hiện "Đang cập nhật".
+ *  - Để trống ("" hoặc []) thì website ẩn mục đó.
  *  - KHÔNG đăng số điện thoại cá nhân.
  * ============================================================
  */
@@ -12,10 +12,10 @@ window.SITE = {
   /* ---------- Thông tin chung (Trang chủ) ---------- */
   group: {
     name: "Nhóm 2",
-    slogan: "", // Câu khẩu hiệu của nhóm, ví dụ: "Cùng nhau – Chung sức – Thành công"
     className: "26C01",
     subject: "Kỹ năng mềm",
     lecturer: "Đặng Hoài Thương",
+    assistant: "Lê Nguyễn Tường Nhi", // Trợ giảng (để "" thì không hiện)
     semester: "HK1 2026–2027",
     school: "Trường Đại học Khoa học Tự nhiên – ĐHQG-HCM",
     faculty: "Khoa Công nghệ Thông tin",
@@ -23,7 +23,6 @@ window.SITE = {
       "Nhóm 2 gồm 5 thành viên lớp 26C01, cùng thực hiện đồ án cuối kỳ môn Kỹ năng mềm. " +
       "Website này giới thiệu nhóm và lưu lại toàn bộ quá trình làm đồ án: từ hợp đồng nhóm, " +
       "các buổi họp, ý tưởng đề án cho đến sản phẩm cuối cùng.",
-    groupPhoto: "assets/img/group.svg", // Thay bằng ảnh thật, ví dụ "assets/img/group.jpg"
     logo: "assets/img/logo-icon.png",
     logoFull: "assets/img/logo.png" // logo đầy đủ cho Trang chủ
   },
@@ -47,7 +46,6 @@ window.SITE = {
         "Nộp bài (03/12)"
       ],
       photo: "assets/img/members/khang.jpg",
-      bio: "",
       contributions: ["Website nhóm"],
       email: "",
       showEmail: false
@@ -59,8 +57,7 @@ window.SITE = {
       role: "Kịch bản, quay và dựng video",
       tasks: ["Chốt kịch bản video (09/11–12/11)", "Quay và dựng video (13/11–24/11)", "Thuyết minh video"],
       photo: "assets/img/members/thanh.jpg",
-      bio: "",
-      contributions: ["Video giới thiệu dài 4 phút 43 giây"],
+      contributions: ["Video giới thiệu dài 4 phút 37 giây"],
       email: "",
       showEmail: false
     },
@@ -73,10 +70,10 @@ window.SITE = {
         "Prototype ứng dụng trên Figma (8 màn hình)",
         "Quay và dựng video cùng Thành, Băng (13/11–24/11)",
         "Slide thuyết trình (25/11–29/11)",
-        "Tổng hợp tiến độ hằng tuần"
+        "Tổng hợp tiến độ hằng tuần",
+        "Đóng vai chính trong video"
       ],
       photo: "assets/img/members/niem.jpg",
-      bio: "",
       contributions: ["Prototype ứng dụng 8 màn hình trên Figma"],
       email: "",
       showEmail: false
@@ -88,7 +85,6 @@ window.SITE = {
       role: "Poster, cuốn báo cáo",
       tasks: ["Poster (18/11–24/11)", "Cuốn báo cáo cuối kỳ cùng Khang (25/11–30/11)"],
       photo: "assets/img/members/an.jpg",
-      bio: "",
       contributions: [],
       email: "",
       showEmail: false
@@ -98,9 +94,8 @@ window.SITE = {
       name: "Đỗ Cao Khánh Băng",
       mssv: "26127034",
       role: "Bot AI và dây đeo, báo cáo tiến độ",
-      tasks: ["Bot AI ở nhà và dây đeo (09/11–19/11)", "Báo cáo tiến độ hằng tuần (17/10–03/12)", "Quay video"],
+      tasks: ["Bot AI ở nhà và dây đeo (09/11–19/11)", "Báo cáo tiến độ hằng tuần (17/10–03/12)", "Đóng vai chính trong video"],
       photo: "assets/img/members/bang.jpg",
-      bio: "",
       contributions: ["Thiết kế Bot DryRoute Home và vòng đeo DryRoute"],
       email: "",
       showEmail: false
@@ -145,7 +140,7 @@ window.SITE = {
       week: "",
       type: "Quay video",
       title: "Quay video giới thiệu DryRoute",
-      summary: "Quay tại trường, cổng trường và trạm xe buýt từ 13/11 đến 24/11; video dài 4 phút 43 giây kể một buổi chiều mưa của hai sinh viên; không quay cảnh nào khi đang chạy xe.",
+      summary: "Quay tại trường, cổng trường và trạm xe buýt từ 13/11 đến 24/11; video dài 4 phút 37 giây kể một ngày mưa của hai sinh viên; không quay cảnh nào khi đang chạy xe. Diễn viên: Đỗ Cao Khánh Băng và Nguyễn Phạm Hoài Niệm; quay và dựng: Trương Chí Thành.",
       results: [],
       photos: ["assets/img/de-an/video-anh-chup.jpg"]
     },
@@ -160,6 +155,7 @@ window.SITE = {
     }
     // Khối mẫu: chép (bỏ dấu //), đặt dấu phẩy sau bài trước rồi sửa nội dung.
     // week: để "" nếu không ghi số tuần (website chỉ hiện loại + ngày).
+    // photos: để [] nếu không có ảnh (website không hiện khung ảnh).
     // {
     //   date: "2026-10-18",            // ngày họp thật, dạng năm-tháng-ngày
     //   week: 1,
@@ -256,6 +252,21 @@ window.SITE = {
       "DryRoute giúp người đi xe máy ở TP.HCM biết trước đoạn ngập trên lộ trình quen và chọn cách đi hợp lý nhất: " +
       "giữ đường quen, đi đường tránh, chờ, đổi giờ, gửi xe ở ga đi metro hoặc đi xe buýt.",
     message: "Không ai ngăn được cơn mưa. Đi trước cơn mưa một bước.", // Thông điệp của nhóm
+    // Kết quả khảo sát (hiện ngay sau phần Vấn đề). rows: { item: nội dung, value: tỉ lệ }
+    survey: {
+      intro: "Khảo sát của nhóm từ 17/10 đến 25/10/2026, phần lớn người trả lời là sinh viên.",
+      rows: [
+        { item: "Đã gặp đường ngập từ đầu mùa mưa", value: "65%" },
+        { item: "Gặp ngập từ 3 lần trở lên", value: "47%" },
+        { item: "Lần gần nhất vẫn đi qua đoạn ngập (người đã gặp ngập)", value: "55%" },
+        { item: "Về chậm hơn ngày thường ít nhất 15 phút (người đã gặp ngập)", value: "91%" },
+        { item: "Chưa từng nghĩ tới metro khi ngập (người có lộ trình đi metro được)", value: "50%" },
+        { item: "Nếu biết trước, sẽ đổi cách đi hoặc đổi giờ về", value: "47%" },
+        { item: "Chọn gửi xe ở ga để đi metro", value: "6%" },
+        { item: "Chưa từng nghe tới Báo cáo ngập HCMC (FEDS)", value: "71%" }
+      ],
+      note: "Khảo sát thuận tiện qua người quen của nhóm, không đại diện cho toàn thành phố."
+    },
     mindmap: "assets/img/de-an/so-do-tu-duy.jpg", // Ảnh sơ đồ tư duy, ví dụ "assets/img/de-an/so-do-tu-duy.jpg"
     mindmapCaption: "Sơ đồ tư duy ý tưởng và kế hoạch DryRoute (nhóm vẽ tay)", // Chú thích dưới ảnh, cũng dùng làm chữ thay thế (alt)
     // Bảng quy tắc chọn cách đi
@@ -284,12 +295,12 @@ window.SITE = {
       { week: "24/10–29/11", task: "3.1 Website nhóm", owner: "Khang", status: "Đã xong, cập nhật tiếp" },
       { week: "09/11–12/11", task: "3.2 Chốt kịch bản video", owner: "Thành", status: "Đã xong" },
       { week: "13/11–24/11", task: "3.3 Quay và dựng video", owner: "Thành, Băng, Niệm", status: "Đã xong" },
-      { week: "18/11–24/11", task: "3.4 Poster", owner: "An", status: "Đang hoàn thiện" },
-      { week: "25/11–29/11", task: "3.5 Slide thuyết trình", owner: "Niệm", status: "Đang hoàn thiện" },
-      { week: "17/10–03/12", task: "4.1 Báo cáo tiến độ hằng tuần", owner: "Băng", status: "Đang làm" },
-      { week: "25/11–30/11", task: "4.2 Cuốn báo cáo cuối kỳ", owner: "Khang, An", status: "Đang làm" },
-      { week: "03/12", task: "4.3 Nộp bài", owner: "Khang", status: "Chưa đến hạn" },
-      { week: "03/12", task: "4.4 Thuyết trình", owner: "Cả nhóm", status: "Chưa đến hạn" }
+      { week: "18/11–24/11", task: "3.4 Poster", owner: "An", status: "Đã xong" },
+      { week: "25/11–29/11", task: "3.5 Slide thuyết trình", owner: "Niệm", status: "Đã xong" },
+      { week: "17/10–03/12", task: "4.1 Báo cáo tiến độ hằng tuần", owner: "Băng", status: "Đã xong" },
+      { week: "25/11–30/11", task: "4.2 Cuốn báo cáo cuối kỳ", owner: "Khang, An", status: "Đã xong" },
+      { week: "03/12", task: "4.3 Nộp bài", owner: "Khang", status: "03/12" },
+      { week: "03/12", task: "4.4 Thuyết trình", owner: "Cả nhóm", status: "03/12" }
     ],
     // Ghi chú dưới bảng kế hoạch đồ án
     planNote:
@@ -298,29 +309,35 @@ window.SITE = {
     // Kế hoạch xây dựng website (mục 7 file yêu cầu). Cập nhật cột status khi có thay đổi.
     websitePlan: [
       { week: "1", task: "Chọn công cụ, dựng khung 7 trang, Trang chủ, Nội quy nhóm, gắn logo", owner: "Khang; An gửi logo", status: "Đã xong; đã gắn logo DryRoute" },
-      { week: "1–2", task: "Thu thập ảnh và giới thiệu của từng người, làm trang Thành viên", owner: "Khang; mọi thành viên gửi tư liệu", status: "Đã đăng trang và ảnh đại diện; chờ giới thiệu" },
+      { week: "1–2", task: "Thu thập ảnh và giới thiệu của từng người, làm trang Thành viên", owner: "Khang; mọi thành viên gửi tư liệu", status: "Đã đăng trang và ảnh đại diện" },
       { week: "3", task: "Đăng nội dung trang Đề án sau khi chốt ý tưởng và kế hoạch", owner: "Khang", status: "Đã đăng nội dung Đề án" },
       { week: "Hằng tuần", task: "Đăng bài Hoạt động sau mỗi buổi họp, cập nhật trang Tài liệu", owner: "Khang; Băng gửi ảnh và tóm tắt tiến độ", status: "Đã đăng 5 bài Hoạt động" },
-      { week: "8", task: "Đăng video, poster, slide lên trang Sản phẩm; kiểm tra toàn bộ website", owner: "Khang; Thành gửi link video, An gửi poster, Niệm gửi slide", status: "Đã đăng prototype và hình thiết bị; chờ video, poster, slide" }
+      { week: "8", task: "Đăng video, poster, slide lên trang Sản phẩm; kiểm tra toàn bộ website", owner: "Khang; Thành gửi link video, An gửi poster, Niệm gửi slide", status: "Đã đăng video, poster, slide, prototype" }
     ]
   },
 
   /* ---------- Sản phẩm ---------- */
   products: {
-    youtube: "", // Link video YouTube, ví dụ "https://www.youtube.com/watch?v=XXXXXXXXXXX"
-    poster: "",  // Ảnh poster, ví dụ "assets/img/poster.jpg"
-    slides: "",  // Link Google Slides (Chia sẻ > Xuất bản lên web > Nhúng) hoặc file PDF "assets/docs/slide.pdf"
+    youtube: "https://www.youtube.com/watch?v=t0FRWoYXQSw", // Link video YouTube (dạng nào cũng được)
+    poster: "assets/img/poster.jpg", // Ảnh poster
+    slides: "assets/docs/slide-dryroute.pdf", // File PDF (nhúng trên máy tính, điện thoại chỉ hiện nút) hoặc link Google Slides
     // Prototype ứng dụng (mở ở tab mới)
     prototype: {
       label: "Mở prototype ứng dụng DryRoute trên Figma",
       url: "https://www.figma.com/make/fov6pjJ2o0sV8rTannXwmi/DryRoute-MobileApp-Prototype"
     },
-    // Thư viện hình sản phẩm: caption cũng dùng làm chữ thay thế (alt) cho ảnh
+    // Thư viện hình sản phẩm: caption cũng dùng làm chữ thay thế (alt) cho ảnh.
+    // wide: true = ảnh rất ngang, chiếm cả hàng và hiện đủ cả ảnh.
     gallery: [
       { src: "assets/img/de-an/prototype-app.jpg", caption: "Các màn hình prototype ứng dụng (dữ liệu minh họa)" },
       { src: "assets/img/de-an/bot-treo-tuong.jpg", caption: "Bot DryRoute Home treo tường (hình minh họa ý tưởng, tạo bằng AI)" },
       { src: "assets/img/de-an/bot-thao-roi.jpg", caption: "Bot DryRoute Home tháo rời từng linh kiện (hình minh họa ý tưởng, tạo bằng AI)" },
       { src: "assets/img/de-an/vong-deo.jpg", caption: "Vòng đeo DryRoute (hình minh họa ý tưởng, tạo bằng AI)" },
+      {
+        src: "assets/img/de-an/mo-hinh-vat-li.jpg",
+        caption: "Mô hình vật lí nhóm tự làm bằng bìa cứng và giấy màu: vòng đeo (trái) và Bot DryRoute Home (phải)",
+        wide: true
+      },
       { src: "assets/img/de-an/ban-do-hoat-hinh.jpg", caption: "Bản đồ hoạt hình: đường xanh rẽ tránh chỗ ngập (trái); gợi ý đi xe buýt khi không còn đường xe máy an toàn (phải)" },
       { src: "assets/img/de-an/video-anh-chup.jpg", caption: "Ảnh chụp từ video" }
     ],
@@ -331,8 +348,8 @@ window.SITE = {
     ],
     // Chi phí thiết bị ước tính
     costTable: [
-      { device: "Bot DryRoute Home", prototype: "150.000 – 400.000 đ", production: "570.000 – 930.000 đ", price: "1,2 – 2,5 triệu đ" },
-      { device: "Vòng đeo DryRoute", prototype: "256.000 – 438.000 đ", production: "185.000 – 325.000 đ", price: "400.000 – 800.000 đ" }
+      { device: "Bot DryRoute Home", production: "570.000 – 930.000 đ", price: "1,2 – 2,5 triệu đ" },
+      { device: "Vòng đeo DryRoute", production: "185.000 – 325.000 đ", price: "400.000 – 800.000 đ" }
     ],
     costNote: "Ước tính theo giá linh kiện phổ biến, chưa gồm khuôn ép nhựa và chứng nhận hợp quy."
   },

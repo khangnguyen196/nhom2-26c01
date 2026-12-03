@@ -20,26 +20,27 @@ Website tĩnh (HTML/CSS/JS), không cần cài đặt gì. Mở `index.html` b�
 - `assets/js/data.js` — **toàn bộ nội dung website**. Chỉ cần sửa file này.
 - `assets/js/main.js` — dựng giao diện từ `data.js` (thường không cần sửa).
 - `assets/css/style.css` — màu sắc, phông chữ. Đổi màu ở các biến `--blue`, `--yellow` đầu file.
-- `assets/img/` — logo, ảnh tập thể, ảnh thành viên (`members/`).
-- `assets/docs/` — hợp đồng nhóm (bản đã che số điện thoại), biên bản họp, slide PDF…
+- `assets/img/` — logo, poster, ảnh thành viên (`members/`), ảnh đề án và sản phẩm (`de-an/`).
+- `assets/docs/` — hợp đồng nhóm (bản đã che số điện thoại), slide PDF.
 
 ## Cập nhật nội dung
 
 **Thay logo / ảnh:** chép ảnh mới vào `assets/img/` rồi sửa đường dẫn trong `data.js`
-(`group.logo`, `group.groupPhoto`, `members[].photo`). Ảnh chân dung nên **vuông, cùng kích thước** (ví dụ 600×600).
+(`group.logo` cho đầu trang, `group.logoFull` cho Trang chủ, `members[].photo`). Ảnh chân dung nên **vuông, cùng kích thước** (ví dụ 600×600).
 
-**Giới thiệu thành viên:** điền `bio` (3–4 câu) và thêm từng dòng vào `contributions` khi có đóng góp mới.
+**Thành viên:** thêm từng dòng vào `contributions` khi có đóng góp mới (để trống thì trang chi tiết ẩn mục này).
 Email chỉ hiện khi điền `email` **và** đặt `showEmail: true` (khi thành viên đồng ý).
 
 **Đăng bài Hoạt động sau mỗi buổi họp:** trong `activities`, chép một khối `{ ... }`, sửa ngày (`"2026-10-23"`), tuần, loại,
-tiêu đề, tóm tắt, kết quả và ảnh (`photos: ["assets/img/activities/tuan2-1.jpg"]`). Bài mới tự lên đầu.
+tiêu đề, tóm tắt, kết quả và ảnh (`photos: ["assets/img/activities/tuan2-1.jpg"]`, để `[]` nếu không có ảnh). Bài mới tự lên đầu.
 Khối mẫu nằm sẵn (dạng comment) trong `activities` của `data.js`.
 
 **Hợp đồng nhóm:** file gốc `Nhom2_BB THANH LAP NHOM (2).pdf` có **số điện thoại và email** — không đăng trực tiếp.
 Bản đã che sẵn: `assets/docs/hop-dong-nhom.pdf` và 4 ảnh `hop-dong-nhom-1..4.jpg` (khai báo ở `rules.contract`, `rules.contractImages`).
 
 **Sản phẩm (tuần 8):** dán link YouTube vào `products.youtube`, ảnh poster vào `products.poster`,
-link Google Slides (Tệp → Chia sẻ → Xuất bản lên web) vào `products.slides`.
+slide vào `products.slides`: file PDF trong `assets/docs/` (máy tính hiện khung xem, điện thoại chỉ hiện nút mở / tải)
+hoặc link Google Slides (Tệp → Chia sẻ → Xuất bản lên web).
 
 ## Xem thử trên máy
 
