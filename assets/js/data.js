@@ -318,7 +318,7 @@ window.SITE = {
 
   /* ---------- Sản phẩm ---------- */
   products: {
-    youtube: "https://www.youtube.com/watch?v=t0FRWoYXQSw", // Link video YouTube (dạng nào cũng được)
+    youtube: "https://www.youtube.com/watch?v=LSVAGcNq1xE", // Link video YouTube (dạng nào cũng được)
     poster: "assets/img/poster.jpg", // Ảnh poster
     slides: "assets/docs/slide-dryroute.pdf", // File PDF (nhúng trên máy tính, điện thoại chỉ hiện nút) hoặc link Google Slides
     // Prototype ứng dụng (mở ở tab mới)
