@@ -292,7 +292,7 @@ window.SITE = {
       { week: "03/11–08/11", task: "1.3 Lên ý tưởng và kế hoạch", owner: "Khang", status: "Đã xong" },
       { week: "09/11–19/11", task: "2.1 Bot AI ở nhà", owner: "Băng", status: "Đã xong" },
       { week: "09/11–19/11", task: "2.2 Dây đeo tương tác giọng nói", owner: "Băng", status: "Đã xong" },
-      { week: "24/10–29/11", task: "3.1 Website nhóm", owner: "Khang", status: "Đã xong, cập nhật tiếp" },
+      { week: "24/10–29/11", task: "3.1 Website nhóm", owner: "Khang", status: "Đã xong" },
       { week: "09/11–12/11", task: "3.2 Chốt kịch bản video", owner: "Thành", status: "Đã xong" },
       { week: "13/11–24/11", task: "3.3 Quay và dựng video", owner: "Thành, Băng, Niệm", status: "Đã xong" },
       { week: "18/11–24/11", task: "3.4 Poster", owner: "An", status: "Đã xong" },
