@@ -184,15 +184,15 @@
 
     var items = posts.length ? posts.map(function (p) {
       var photos = p.photos && p.photos.length
-        ? '<div class="post-photos">' + p.photos.map(function (src, i) {
+        ? '<div class="post-photos' + (p.photos.length >= 2 ? " post-photos-multi" : "") + '">' + p.photos.map(function (src, i) {
             return '<img src="' + esc(src) + '" alt="Ảnh minh chứng ' + (i + 1) + " – " + esc(p.title) + '" loading="lazy">';
           }).join("") + "</div>"
         : "";
       return '<article class="card post" data-type="' + esc(p.type) + '">' +
         '<div class="meta">' + (p.week ? '<span class="tag tag-blue">Tuần ' + esc(p.week) + "</span>" : "") +
         '<span class="tag">' + esc(p.type) + "</span>" +
-        "<span>" + formatDate(p.date) + "</span></div>" +
-        "<h2>" + esc(p.title) + "</h2><p>" + text(p.summary) + "</p>" +
+        (p.date ? "<span>" + formatDate(p.date) + "</span>" : "") + "</div>" +
+        "<h2>" + esc(p.title) + "</h2>" + (p.summary ? "<p>" + text(p.summary) + "</p>" : "") +
         (p.results && p.results.length ? "<h3>Kết quả</h3>" + list(p.results) : "") +
         photos + "</article>";
     }).join("") : '<div class="card"><p>' + PENDING + "</p></div>";

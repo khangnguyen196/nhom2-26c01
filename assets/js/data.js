@@ -152,6 +152,24 @@ window.SITE = {
       summary: "19h30–21h00 qua Google Meet.",
       results: ["Đánh giá các việc đã giao ngày 12/11", "Duyệt lần cuối các sản phẩm", "Tập dượt thuyết trình", "Chốt việc trước hạn nộp 03/12"],
       photos: []
+    },
+    {
+      date: "",
+      week: "",
+      type: "Hoạt động trải nghiệm",
+      title: "Trò chơi thả trứng",
+      summary: "",
+      results: [],
+      photos: ["assets/img/hoat-dong/tha-trung-1.jpg", "assets/img/hoat-dong/tha-trung-2.jpg"]
+    },
+    {
+      date: "",
+      week: "",
+      type: "Hoạt động trải nghiệm",
+      title: "Thử thách xây cầu bằng giấy báo",
+      summary: "",
+      results: [],
+      photos: ["assets/img/hoat-dong/xay-cau-1.jpg", "assets/img/hoat-dong/xay-cau-2.jpg"]
     }
     // Khối mẫu: chép (bỏ dấu //), đặt dấu phẩy sau bài trước rồi sửa nội dung.
     // week: để "" nếu không ghi số tuần (website chỉ hiện loại + ngày).

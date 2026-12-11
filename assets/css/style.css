@@ -169,6 +169,7 @@ section + section { margin-top: 40px; }
 .post .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: .9rem; color: var(--muted); }
 .post-photos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 16px; }
 .post-photos img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.post-photos-multi { grid-template-columns: repeat(auto-fit, minmax(200px, 400px)); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .filters button {
   font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; cursor: pointer;
